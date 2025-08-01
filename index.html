@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Aniversário Amor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #d85065; /* Rosa claro para o tema */
+            --secondary-color: #ffe6f0; /* Rosa mais claro, quase branco */
+            --button-color: #fc4976; /* Rosa choque para o botão */
+            --text-color-dark: #4a4a4a;
+            --text-color-light: white;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: var(--secondary-color);
+            color: var(--text-color-dark);
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* Estilos para a tela de introdução */
+        #intro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--primary-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-color-light);
+            transition: opacity 1s ease-in-out;
+            z-index: 100;
+        }
+
+        .start-button {
+            background-color: var(--secondary-color);
+            color: var(--button-color);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border-radius: 50px;
+            margin-top: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            font-weight: bold;
+        }
+
+        .start-button:hover {
+            transform: scale(1.05);
+            background-color: white;
+        }
+
+        /* Estilos para o conteúdo principal */
+        #main-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            padding-bottom: 50px;
+        }
+
+        header {
+            padding: 40px 20px;
+            background-color: var(--primary-color);
+            color: var(--text-color-light);
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .section {
+            padding: 30px 20px;
+            max-width: 800px;
+            margin: auto;
+        }
+        
+        .section p {
+            line-height: 1.6;
+        }
+
+        .photos-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .photos-row img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+            cursor: pointer; /* Adiciona o cursor de clique nas fotos */
+        }
+
+        .photos-row img:hover {
+            transform: scale(1.05) rotate(3deg);
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            padding: 20px;
+            color: var(--text-color-light);
+            margin-top: 40px;
+            border-top-left-radius: 50px;
+            border-top-right-radius: 50px;
+        }
+
+        /* Estilos para a visualização da imagem em tela cheia */
+        .image-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 101;
+        }
+
+        .image-overlay img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 15px;
+        }
+
+        .close-button {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: var(--text-color-light);
+            font-size: 2rem;
+            cursor: pointer;
+            border: none;
+            background: none;
+            outline: none;
+            transition: color 0.3s ease;
+        }
+
+        .close-button:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Animações de Corações e Balões */
+        .hearts-container, .balloons-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .heart, .balloon {
+            position: absolute;
+            animation: floatUp 15s linear infinite;
+            opacity: 0;
+        }
+        
+        .heart {
+            background-repeat: no-repeat;
+            background-position: center;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ff69b4"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+            width: 30px;
+            height: 30px;
+        }
+
+        .balloon {
+            font-size: 2rem;
+            transform: translateY(100vh);
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1.2);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="intro">
+        <h1>Ana Caroline</h1>
+        <p>Parabéns Meu Amor</p>
+        <button class="start-button" onclick="showMainContent()">Iniciar</button>
+    </div>
+
+    <div id="main-content">
+        <header>
+            <h1>Feliz Aniversário, Amor!</h1>
+            <p>02/08/2025</p>
+        </header>
+
+        <section class="section">
+            <h2>Feliz aniversário</h2>
+            <p>Meu amor, esse ano eu queria te parabenizar de uma forma diferente e a única ideia que eu tive e que não fosse algo constrangedor (Sim, iria colocar um caminhão de som na frente do seu trabalho e na sua casa kkkk), mesmo sendo algo simples, era algo que queria fazer faz um tempo e a melhor data para te prestigiar dessa forma é no seu dia, agradeço a deus todas as noites por ter você comigo, que deus possa continuar nos abençoando e nos ajudando a conquistar todas as nossas metas (Casa, Carro e principalmente família) quero poder continuar compartilhando momentos incríveis com você, ter diversas experiências novas e acima de tudo ter você ao meu lado, espero que continue sempre com o seu jeitinho mesmo com seus diversos lados como seu lado menina (Indefesa, com medo de muitas coisas mas que eu sempre desejo poder cuidar e estar perto para engrandecer quando não estiver bem, mas também para repreender quando tiver estiver errada, que são muitas vezes kkkk), Seu lado mulher ( Um lado mais sério, sempre decidida e com propostas para melhorar de vida para poder construir nossas coisas e principalmente a nossa família mas com isso vem seu lado compulsiva em comprar, se continuar assim vou amarrar as suas mãos em kkk) e seu lado mais ansiosinha q eu odeio e vamos acabar com ele kkkkk 
+                Te amo de mais ana caroline, que você possa aproveitar imensamente o seu dia❤️</p>
+        </section>
+
+        <div class="photos-row">
+            <img src="1754076472250.jpg" alt="Foto romântica 1">
+            <img src="1754076472271.jpg" alt="Foto romântica 2">
+            <img src="1754076472201.jpg" alt="Foto romântica 3">
+            <img src="1754076472218.jpg" alt="Foto romântica 4">
+        </div>
+
+        <section class="section">
+            <h2>03/03/2024</h2>
+            <p>Começamos a conversar nessa data e olha a onde estamos, daqui a uns dias / semanas vamos fazer 1 ano e meio que nos conhecemos e eu realmente não imaginava que seria uma das melhores decisões que eu tomaria, te conhecer e colecionar momentos com você é gratificante ao ponto de sempre querer estar com você, desejar ter você todo dia comigo, ter um relacionamento a distância não é fácil nós sabemos disso, o contato, a proximidade é algo fundamental pra qualquer casal, nós estamos sobrevivendo e melhorando em diversos lados da nossa vida, você começou a trabalhar em um emprego na sua área, lógico não da forma q iriamos querer, mas mesmo sendo longe e tendo as dificuldade você não desistiu e se mantém nele, você me provou que realmente vc tem o seu lado mulher e principalmente, quer poder conquistar tudo q nós almejamos e melhorar de vida. Algumas fotos das que estão aqui representam momentos incríveis que eu tive com você, espero poder voltar em alguns lugares ou repetir momentos que nos fizeram ter ótimas lembranças. Vamos continuar, por nós, te amo❤️</p>
+        </section>
+
+        <div class="photos-row">
+            <img src="1754080189322.jpg" alt="Foto romântica 6">
+            <img src="1754076472234.jpg" alt="Foto romântica 7">
+            <img src="1754076472171.jpg" alt="Foto romântica 8">
+            <img src="1754080189305.jpg" alt="Foto romântica 9">
+            <img src="1754080189289.jpg" alt="Foto romântica 10">
+        </div>
+
+        <footer>
+            <p>Com amor, Cristian 💖</p>
+        </footer>
+    </div>
+    
+    <div class="hearts-container"></div>
+    <div class="balloons-container"></div>
+
+    <div class="image-overlay">
+        <button class="close-button">×</button>
+        <img id="enlarged-image" src="" alt="Imagem ampliada">
+    </div>
+
+    <script>
+        function showMainContent() {
+            const intro = document.getElementById('intro');
+            const mainContent = document.getElementById('main-content');
+            
+            // Esconde a introdução com uma transição suave
+            intro.style.opacity = '0';
+            setTimeout(() => {
+                intro.style.display = 'none';
+                
+                // Mostra o conteúdo principal com uma transição suave
+                mainContent.style.display = 'block';
+                setTimeout(() => {
+                    mainContent.style.opacity = '1';
+                }, 50);
+            }, 1000);
+        }
+
+        // Script para a animação de corações e balões
+        function createParticles(container, className, count, content) {
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.className = className;
+                if (content) {
+                    particle.textContent = content;
+                    particle.style.fontFamily = 'sans-serif';
+                    particle.style.fontSize = Math.random() * 20 + 30 + 'px'; // Tamanho aleatório para os balões
+                } else {
+                    const size = Math.random() * 20 + 20;
+                    particle.style.width = size + 'px';
+                    particle.style.height = size + 'px';
+                }
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Cria 20 corações e 15 balões
+        createParticles(document.querySelector('.hearts-container'), 'heart', 20);
+        createParticles(document.querySelector('.balloons-container'), 'balloon', 15, '🎈');
+
+        // Funcionalidade para abrir a imagem em tela cheia
+        const photos = document.querySelectorAll('.photos-row img');
+        const overlay = document.querySelector('.image-overlay');
+        const overlayImage = document.getElementById('enlarged-image');
+        const closeButton = document.querySelector('.close-button');
+
+        photos.forEach(img => {
+            img.addEventListener('click', () => {
+                overlayImage.src = img.src;
+                overlay.style.display = 'flex';
+            });
+        });
+
+        closeButton.addEventListener('click', () => {
+            overlay.style.display = 'none';
+        });
+
+        overlay.addEventListener('click', (event) => {
+            if (event.target === overlay) {
+                overlay.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
